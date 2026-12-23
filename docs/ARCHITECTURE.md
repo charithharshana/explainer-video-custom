@@ -17,7 +17,8 @@ Script / Topic / Audio
    ├──► 3. Audio & Speech Pipeline (`core/audio/`)
    │       ├─ `tts_align.py`: Neural `edge-tts` + word boundaries (`.srt` + `captions.json`) + offline fallback
    │       ├─ `synth_audio.py`: 14 procedural Foley SFX + 6 ambient BGM beds (48kHz stereo NumPy/SciPy)
-   │       └─ `mix_master.py`: Sidechain voice ducking (-9 dB) + FFmpeg EBU R128 (`-14 LUFS`)
+   │       ├─ `mix_master.py`: Sidechain voice ducking (-9 dB) + FFmpeg EBU R128 (`-14 LUFS`)
+   │       └─ `ai-assets.mjs`: Optional dry-run-first adapters for global A6 image/AI33 TTS wrappers
    │
    └──► 4. Deterministic Frame Capture (`core/render/render-video.mjs`)
            └─ Headless Chrome (`playwright-core`) `seekTo(i / fps)` ──► FFmpeg H.264 MP4 + Animated WebP + Poster

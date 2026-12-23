@@ -22,7 +22,9 @@
        --out-srt out/captions.srt \
        --allow-network
      ```
-3. **Bring Your Own Voiceover**:
+3. **Optional Global AI33 Clone Voice**:
+   - On machines with the global `/ai33-tts` skill, use `npm run assets:ai -- --dry-run --tts --text "Scene narration"` to inspect the plan, then add `--tts --allow-network` only after approving the billable synthesis. The adapter uses `AI33_API` and the existing global wrapper, producing WAV plus clearly marked estimated captions. See [Optional AI assets](../../../docs/ai-assets.md).
+4. **Bring Your Own Voiceover**:
    - Pass any recorded `.wav` or `.mp3` directly to `mix_master.py --voice <path>`.
 
 ## 2. Procedural Foley SFX (`core/audio/synth_audio.py`)
