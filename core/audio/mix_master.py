@@ -16,6 +16,7 @@ import tempfile
 import wave
 import numpy as np
 from scipy import signal
+from scipy.ndimage import uniform_filter1d
 from synth_audio import SR, synth_bgm, synth_sfx, write_wav_stereo
 
 
@@ -43,12 +44,11 @@ def compute_ducking_envelope(voice: np.ndarray, total_n: int, duck_db: float = -
     mono_abs = np.max(np.abs(voice[:vlen]), axis=1)
     # Smooth RMS-like detector (120ms window)
     win = max(1, int(0.12 * SR))
-    kernel = np.ones(win) / win
-    level = np.convolve(mono_abs, kernel, mode="same")
+    level = uniform_filter1d(mono_abs, size=win, mode="constant", cval=0.0)
     active = (level > 0.015).astype(np.float64)
     # Smooth attack/release envelope (220ms)
     rel_win = max(1, int(0.22 * SR))
-    smooth = np.convolve(active, np.ones(rel_win) / rel_win, mode="same")
+    smooth = uniform_filter1d(active, size=rel_win, mode="constant", cval=0.0)
     duck_gain = 10.0 ** (duck_db / 20.0)
     env[:vlen] = 1.0 - np.clip(smooth * 1.25, 0.0, 1.0) * (1.0 - duck_gain)
     return env
